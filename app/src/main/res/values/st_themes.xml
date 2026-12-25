@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.StManager" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/st_bg</item>
+        <item name="android:statusBarColor">@color/st_bg</item>
+        <item name="android:navigationBarColor">@color/st_bg</item>
+        <item name="colorPrimary">@color/st_primary</item>
+        <item name="colorOnPrimary">@color/st_bg</item>
+        <item name="android:textColorPrimary">@color/st_text_primary</item>
+        <item name="android:textColorSecondary">@color/st_text_secondary</item>
+    </style>
+</resources>

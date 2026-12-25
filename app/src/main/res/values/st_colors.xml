@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="st_bg">#12151F</color>
+    <color name="st_surface">#1A1F2D</color>
+    <color name="st_surface_elevated">#242A3C</color>
+    <color name="st_primary">#9BB1FF</color>
+    <color name="st_primary_dark">#6E8AF5</color>
+    <color name="st_text_primary">#F2F4FA</color>
+    <color name="st_text_secondary">#8E97B0</color>
+    <color name="st_sidebar">#1B2030</color>
+    <color name="st_tool_card">#22283A</color>
+    <color name="st_dark_row">#141824</color>
+    <color name="st_amber">#F2B45C</color>
+    <color name="st_purple">#9B7EDE</color>
+    <color name="st_teal">#4DB6AC</color>
+    <color name="st_coral">#F28B82</color>
+    <color name="st_pink">#F48FB1</color>
+    <color name="st_mint">#66BB6A</color>
+</resources>
