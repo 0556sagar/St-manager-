@@ -50,7 +50,7 @@ class MainActivity : AppCompatActivity() {
         }
         val toolbar = androidx.appcompat.widget.Toolbar(this).apply {
             title = getString(R.string.app_name)
-            inflateMenu(android.R.menu.ic_menu_more)
+            overflowIcon = androidx.core.content.ContextCompat.getDrawable(this@MainActivity, android.R.drawable.ic_menu_more)
             menu.add(0, 1, 0, R.string.nav_back)
             menu.add(0, 2, 1, R.string.nav_up)
             menu.add(0, 3, 2, R.string.action_server)
@@ -173,72 +173,78 @@ class MainActivity : AppCompatActivity() {
                     File(currentDir, name).mkdirs()
                     loadDir(currentDir, false)
                 }
-            }.setNegativeButton(R.string.cancel, null).show()
-    }
-
-    private fun promptCreateZip(file: File) {
-        val pwd = EditText(this).apply { hint = "Optional password" }
-        AlertDialog.Builder(this)
-            .setTitle("Create ${file.name}.zip")
-            .setView(pwd)
-            .setPositiveButton(R.string.ok) { _, _ ->
-                lifecycleScope.launch {
-                    val dest = File(file.parentFile, "${file.name}.zip")
-                    val res = ArchiveManager.createZip(listOf(file), dest, pwd.text.toString().ifEmpty { null })
-                    Toast.makeText(this@MainActivity, if (res.isSuccess) "Created ${dest.name}" else "Failed", Toast.LENGTH_SHORT).show()
-                    loadDir(currentDir, false)
-                }
-            }.setNegativeButton(R.string.cancel, null).show()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     private fun promptExtract(file: File) {
-        val pwd = EditText(this).apply { hint = "Password (if encrypted)" }
+        val outDir = File(file.parentFile, file.nameWithoutExtension)
         AlertDialog.Builder(this)
-            .setTitle("${getString(R.string.action_extract)}: ${file.name}")
-            .setView(pwd)
+            .setTitle(R.string.action_extract)
+            .setMessage("Extract to ${outDir.absolutePath}?")
             .setPositiveButton(R.string.ok) { _, _ ->
                 lifecycleScope.launch {
-                    val dest = File(file.parentFile, file.nameWithoutExtension)
-                    val res = ArchiveManager.extract(file, dest, pwd.text.toString().ifEmpty { null })
-                    Toast.makeText(this@MainActivity, if (res.isSuccess) "Extracted to ${dest.name}" else "Error: ${res.exceptionOrNull()?.message}", Toast.LENGTH_SHORT).show()
+                    withContext(Dispatchers.IO) { ArchiveManager.extract(file, outDir) }
+                    Toast.makeText(this@MainActivity, "Extracted to ${outDir.name}", Toast.LENGTH_SHORT).show()
                     loadDir(currentDir, false)
                 }
-            }.setNegativeButton(R.string.cancel, null).show()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    private fun promptCreateZip(file: File) {
+        val input = EditText(this)
+        AlertDialog.Builder(this)
+            .setTitle(R.string.archive_password_optional)
+            .setView(input)
+            .setPositiveButton(R.string.ok) { _, _ ->
+                val pw = input.text.toString().ifEmpty { null }
+                val outFile = File(file.parentFile, "${file.name}.zip")
+                lifecycleScope.launch {
+                    val res = withContext(Dispatchers.IO) { ArchiveManager.createZip(listOf(file), outFile, pw) }
+                    Toast.makeText(this@MainActivity, if (res.isSuccess) "Created" else "Error: ${res.exceptionOrNull()?.message}", Toast.LENGTH_SHORT).show()
+                    loadDir(currentDir, false)
+                }
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     private fun promptPermissions(file: File) {
         lifecycleScope.launch {
-            if (!RootHelper.isRootAvailable()) {
-                Toast.makeText(this@MainActivity, R.string.root_required, Toast.LENGTH_SHORT).show()
-                return@launch
-            }
-            val current = RootHelper.getFileStat(file.absolutePath)
-            val input = EditText(this@MainActivity).apply { hint = "e.g. 0755 root:root (now: $current)" }
+            val current = withContext(Dispatchers.IO) { RootHelper.stat(file.absolutePath) }
+            val input = EditText(this@MainActivity).apply {
+                hint = "e.g. 0755 root:root (now: $current)" }
             AlertDialog.Builder(this@MainActivity)
                 .setTitle(R.string.action_permissions)
                 .setView(input)
-                .setPositiveButton(R.string.save) { _, _ ->
-                    val parts = input.text.toString().trim().split(" ")
+                .setPositiveButton(R.string.ok) { _, _ ->
+                    val parts = input.text.toString().trim().split(Regex("\\s+"))
                     lifecycleScope.launch {
-                        if (parts.isNotEmpty() && parts[0].isNotBlank()) RootHelper.chmod(file.absolutePath, parts[0])
-                        if (parts.size >= 2 && ":" in parts[1]) {
-                            val og = parts[1].split(":")
-                            RootHelper.chown(file.absolutePath, og[0], og[1])
+                        withContext(Dispatchers.IO) {
+                            if (parts.isNotEmpty() && parts[0].isNotEmpty())
+                                RootHelper.chmod(file.absolutePath, parts[0])
+                            if (parts.size > 1) RootHelper.chown(file.absolutePath, parts[1])
                         }
                         Toast.makeText(this@MainActivity, "Updated", Toast.LENGTH_SHORT).show()
                     }
-                }.setNegativeButton(R.string.cancel, null).show()
+                }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
         }
     }
 
     private fun confirmDelete(file: File) {
         AlertDialog.Builder(this)
-            .setMessage(getString(R.string.confirm_delete, file.name))
-            .setPositiveButton(R.string.action_delete) { _, _ ->
-                lifecycleScope.launch(Dispatchers.IO) {
-                    file.deleteRecursively()
-                    withContext(Dispatchers.Main) { loadDir(currentDir, false) }
-                }
-            }.setNegativeButton(R.string.cancel, null).show()
+            .setTitle(R.string.action_delete)
+            .setMessage("Delete ${file.name}?")
+            .setPositiveButton(R.string.ok) { _, _ ->
+                if (file.isDirectory) file.deleteRecursively() else file.delete()
+                loadDir(currentDir, false)
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 }
