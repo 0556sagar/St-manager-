@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="4dp"
+    android:paddingVertical="6dp">
+
+    <FrameLayout android:layout_width="38dp" android:layout_height="38dp">
+        <ImageView android:id="@+id/ivFolderIcon" android:layout_width="38dp" android:layout_height="38dp" android:src="@drawable/ic_folder_st" />
+        <ImageView android:id="@+id/ivBadge" android:layout_width="16dp" android:layout_height="16dp" android:layout_gravity="center" android:background="@drawable/bg_badge_circle" android:padding="3dp" android:visibility="gone" />
+    </FrameLayout>
+
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/tvFolderName" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="@color/st_text_primary" android:textSize="13sp" android:textStyle="bold" />
+        <TextView android:id="@+id/tvFolderTime" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="@color/st_text_secondary" android:textSize="10sp" />
+    </LinearLayout>
+</LinearLayout>

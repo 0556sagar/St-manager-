@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_pane"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <LinearLayout
+        android:id="@+id/paneHeader"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:background="@drawable/bg_pane_header_inactive"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <ImageView android:id="@+id/ivHeaderArrow" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_arrow_up" />
+        <TextView android:id="@+id/tvPaneTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Storage" android:textColor="@color/st_text_primary" android:textSize="14sp" android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/tvPaneCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="6dp" android:paddingVertical="8dp" android:text="13 folders, 0 files" android:textColor="@color/st_text_secondary" android:textSize="11sp" />
+
+    <LinearLayout
+        android:id="@+id/rowParent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_row_elevated"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <TextView android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/bg_arrow_tile" android:gravity="center" android:text="↑" android:textColor="@color/st_primary" android:textSize="18sp" android:textStyle="bold" />
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=".." android:textColor="@color/st_text_primary" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="emulated" android:textColor="@color/st_text_secondary" android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/paneRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="6dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingBottom="8dp" />
+</LinearLayout>
