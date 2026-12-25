@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">सागर फ़ाइल मैनेजर</string>
+    <string name="nav_back">पीछे</string>
+    <string name="nav_forward">आगे</string>
+    <string name="nav_up">ऊपर</string>
+    <string name="nav_home">होम</string>
+    <string name="action_search">खोजें</string>
+    <string name="action_server">FTP / HTTP सर्वर</string>
+    <string name="action_storage">स्टोरेज विश्लेषण</string>
+    <string name="action_apps">ऐप विश्लेषण</string>
+    <string name="action_logcat">लॉगकैट (रूट)</string>
+    <string name="action_settings">सेटिंग्स</string>
+    <string name="action_new_folder">नया फ़ोल्डर</string>
+    <string name="action_new_file">नई फ़ाइल</string>
+    <string name="action_create_archive">आर्काइव बनाएँ</string>
+    <string name="action_extract">निकालें (Extract)</string>
+    <string name="action_permissions">अनुमतियाँ / स्वामी (रूट)</string>
+    <string name="action_hex">हेक्स एडिटर में खोलें</string>
+    <string name="action_script">स्क्रिप्ट के रूप में खोलें</string>
+    <string name="action_delete">हटाएँ</string>
+    <string name="confirm_delete">\"%1$s\" को हटाएँ?</string>
+    <string name="confirm_run_script">यह स्क्रिप्ट चलाएँ? पहले जोखिम भरे कमांड जाँच लें।</string>
+    <string name="risky_command_warning">चेतावनी: जोखिम भरा कमांड मिला (%1$s).</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+    <string name="theme_amoled">AMOLED ब्लैक</string>
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिन्दी (Hindi)</string>
+    <string name="server_stopped">सर्वर बंद है</string>
+    <string name="server_running">%1$s पर चल रहा है</string>
+    <string name="password_required">पासवर्ड आवश्यक है</string>
+    <string name="backup_saved">बैकअप सहेजा गया: %1$s</string>
+    <string name="root_required">इस कार्य के लिए रूट एक्सेस आवश्यक है।</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="ok">ठीक है</string>
+    <string name="save">सहेजें</string>
+    <string name="run">चलाएँ</string>
+</resources>
