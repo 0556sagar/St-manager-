@@ -197,7 +197,7 @@ class MainActivity : AppCompatActivity() {
     private fun promptCreateZip(file: File) {
         val input = EditText(this)
         AlertDialog.Builder(this)
-            .setTitle(R.string.archive_password_optional)
+            .setTitle("Password (optional)")
             .setView(input)
             .setPositiveButton(R.string.ok) { _, _ ->
                 val pw = input.text.toString().ifEmpty { null }
@@ -214,9 +214,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun promptPermissions(file: File) {
         lifecycleScope.launch {
-            val current = withContext(Dispatchers.IO) { RootHelper.stat(file.absolutePath) }
             val input = EditText(this@MainActivity).apply {
-                hint = "e.g. 0755 root:root (now: $current)" }
+                hint = "e.g. 0755 root:root"
+            }
             AlertDialog.Builder(this@MainActivity)
                 .setTitle(R.string.action_permissions)
                 .setView(input)
@@ -226,7 +226,12 @@ class MainActivity : AppCompatActivity() {
                         withContext(Dispatchers.IO) {
                             if (parts.isNotEmpty() && parts[0].isNotEmpty())
                                 RootHelper.chmod(file.absolutePath, parts[0])
-                            if (parts.size > 1) RootHelper.chown(file.absolutePath, parts[1])
+                            if (parts.size > 1) {
+                                val ownerGroup = parts[1].split(":")
+                                val owner = ownerGroup[0]
+                                val group = ownerGroup.getOrElse(1) { owner }
+                                RootHelper.chown(file.absolutePath, owner, group)
+                            }
                         }
                         Toast.makeText(this@MainActivity, "Updated", Toast.LENGTH_SHORT).show()
                     }
