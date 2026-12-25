@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build & Release Android APK
 
 on:
   push:
@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -29,9 +32,21 @@ jobs:
       - name: Build Debug APK
         run: gradle assembleDebug --stacktrace
 
-      - name: Upload Debug APK
-        uses: actions/upload-artifact@v4
+      - name: Prepare Release APK & Version
+        if: github.event_name != 'pull_request'
+        id: version
+        run: |
+          TAG="v1.0.${{ github.run_number }}"
+          cp app/build/outputs/apk/debug/app-debug.apk "sagar-filemanager-${TAG}.apk"
+          echo "tag=${TAG}" >> $GITHUB_OUTPUT
+
+      - name: Publish to GitHub Releases
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
         with:
-          name: sagar-filemanager-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 14
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: Sagar File Manager ${{ steps.version.outputs.tag }}
+          files: sagar-filemanager-${{ steps.version.outputs.tag }}.apk
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
