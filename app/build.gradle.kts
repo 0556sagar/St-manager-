@@ -88,4 +88,7 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer:1.4.0")
     implementation("androidx.media3:media3-ui:1.4.0")
     implementation("org.commonmark:commonmark:0.22.0")
+
+    // JADX decompiler
+    implementation("io.github.skylot:jadx-core:1.5.0")
 }
